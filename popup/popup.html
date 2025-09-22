@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Study Mode</title>
+  <!-- Purpose: Popup UI for toggling Study Mode and managing whitelist -->
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>YouTube Study Mode</h1>
+      <div class="toggle-container" title="Enable/disable filtering on YouTube">
+        <label class="switch">
+          <input type="checkbox" id="studyModeToggle" />
+          <span class="slider round"></span>
+        </label>
+        <span class="toggle-label">Study Mode</span>
+      </div>
+    </header>
+
+    <div class="divider"></div>
+
+    <div class="settings-section">
+      <h2>Whitelisted Channels</h2>
+      <div class="channel-input">
+        <input type="text" id="channelInput" placeholder="Enter channel name (e.g. CrashCourse)" />
+        <button id="addChannelBtn" class="btn primary">Add</button>
+      </div>
+      <div id="channelList" class="channel-list" aria-live="polite"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="settings-section">
+      <h2>Additional Settings</h2>
+      <div class="setting-item" title="Hide YouTube Shorts across the site">
+        <label class="switch">
+          <input type="checkbox" id="hideShortsToggle" />
+          <span class="slider round"></span>
+        </label>
+        <span class="setting-label">Hide Shorts</span>
+      </div>
+      <div class="setting-item" title="Hide Trending/Explore pages">
+        <label class="switch">
+          <input type="checkbox" id="hideTrendingToggle" />
+          <span class="slider round"></span>
+        </label>
+        <span class="setting-label">Hide Trending</span>
+      </div>
+      <div class="setting-item" title="Block videos with these keywords (comma-separated)">
+        <label style="width:100%">
+          <span class="setting-label">Block Keywords</span>
+          <input type="text" id="keywordInput" placeholder="e.g. trailer, vlog" />
+        </label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="settings-section">
+      <h2>Pomodoro Timer</h2>
+      <div class="pomodoro-container">
+        <div class="pomodoro-display" id="pomodoroDisplay">25:00</div>
+        <div class="pomodoro-controls">
+          <button id="startPomodoroBtn" class="btn">Start</button>
+          <button id="resetPomodoroBtn" class="btn">Reset</button>
+        </div>
+        <div class="pomodoro-settings">
+          <div class="setting-item">
+            <label>Work:</label>
+            <input type="number" id="workMinutes" min="1" max="120" value="25" /> min
+          </div>
+          <div class="setting-item">
+            <label>Break:</label>
+            <input type="number" id="breakMinutes" min="1" max="60" value="5" /> min
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
